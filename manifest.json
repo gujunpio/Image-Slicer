@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Gridify Slicer",
+  "version": "1.0",
+  "description": "Slice your storyboards effortlessly.",
+  "action": {
+    "default_title": "Mở Gridify Slicer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridify Slicer</title>
+    <meta name="description" content="A premium web app to slice storyboard images into grids.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- JSZip via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- FileSaver API -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Gridify Slicer</h1>
+            </div>
+            <p>Slice your storyboards effortlessly</p>
+        </header>
+
+        <main>
+            <section class="upload-section glass-panel">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p>Drag & Drop your image or <span class="highlight">Browse</span></p>
+                    </div>
+                </div>
+                
+                <div class="controls hide" id="controlsSection">
+                    <div class="grid-inputs">
+                        <div class="input-group">
+                            <label for="columns">Columns (e.g., 3)</label>
+                            <input type="number" id="columns" value="3" min="1" max="50">
+                        </div>
+                        <div class="input-group">
+                            <label for="rows">Rows (e.g., 3)</label>
+                            <input type="number" id="rows" value="3" min="1" max="50">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="sliceBtn">
+                        <span>Slice Image</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="preview-section glass-panel hide" id="previewSection">
+                <div class="preview-header">
+                    <h2>Sliced Results</h2>
+                    <button class="btn btn-secondary" id="downloadAllBtn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download ZIP
+                    </button>
+                </div>
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Sliced images will appear here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Hidden canvas for processing -->
+    <canvas id="canvas" hidden></canvas>
+    
+    <script src="script.js"></script>
+</body>
+</html>
